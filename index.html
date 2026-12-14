@@ -1,0 +1,226 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Latent Universe | Interactive 3D Word Embedding Explorer</title><meta name="description" content="Explore word embeddings, context vectors and a neural network in 3D. Train on your own text, rewind learning and compare cosine similarity in your browser."><meta name="author" content="Swetlana AI">
+<link rel="canonical" href="https://swetlana-ai.github.io/latent-universe/"><meta property="og:url" content="https://swetlana-ai.github.io/latent-universe/"><meta property="og:type" content="website"><meta property="og:title" content="The Latent Universe | Interactive 3D Word Embedding Explorer"><meta property="og:description" content="Explore word embeddings, context vectors and a neural network in 3D. Train on your own text, rewind learning and compare cosine similarity in your browser."><meta property="og:image" content="https://swetlana-ai.github.io/latent-universe/preview.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Latent Universe | Interactive 3D Word Embedding Explorer"><meta name="twitter:description" content="Explore word embeddings, context vectors and a neural network in 3D. Train on your own text, rewind learning and compare cosine similarity in your browser."><meta name="twitter:image" content="https://swetlana-ai.github.io/latent-universe/preview.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0d16;color:#eeeffc;font:14px/1.5 system-ui,sans-serif;--a:#87efdc;--d:#a5acc5;--l:#2a3046;--p:#c6abff}main{max-width:1490px;margin:auto;padding:22px 3vw}header,nav,.row,footer,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,nav,.row,footer{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,34px);font-weight:550;letter-spacing:-.05em}h2{font-weight:500;letter-spacing:-.025em;font-size:23px;overflow-wrap:anywhere}p,small,footer{color:var(--d);font-size:13px}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #373e57;background:#181d30;border-radius:9px;padding:9px 13px;min-width:0}button,select{cursor:pointer}button:hover,button:focus-visible,input:focus,select:focus{border-color:var(--a);outline:none}button:disabled{opacity:.45;cursor:default}button.active,.primary{color:#111a25;background:var(--a);font-weight:600}b,a{color:var(--a);text-decoration:none}.tag,summary{font:12px/1.55 ui-monospace,monospace;letter-spacing:.07em;color:var(--d);text-transform:uppercase}nav{margin:22px 0 12px}.tabs{display:flex;background:#141829;padding:4px;border-radius:11px}.tabs button{background:none;border:0;color:var(--d);padding:8px 16px}.tabs button.active{background:#2c3451;color:white}.shell{border:1px solid var(--l);border-radius:18px;overflow:hidden;background:#121624}.grid{display:grid;grid-template-columns:1fr 292px}.space{min-width:0;position:relative;background:radial-gradient(ellipse at 48% 46%,#202042 0,#11172c 48%,#0b0f1d 90%);min-height:clamp(475px,60vh,780px)}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.tools,.legend,#meta{position:absolute;display:flex;gap:5px;flex-wrap:wrap}.tools{right:13px;top:13px}.tools button{background:#151a2edd;padding:6px 10px}.tools .active{color:var(--a);border-color:#499f9d}#meta{left:16px;top:17px;color:var(--p);pointer-events:none}.legend{bottom:12px;left:15px;right:10px;color:#c5cce0;gap:12px;font-size:12px;pointer-events:none}.legend span{background:#0b0f1daa;border-radius:5px;padding:2px 4px}aside{padding:18px;border-left:1px solid var(--l);min-width:0}input[type=search],textarea{width:100%;background:#0d1120}#title{margin:14px 0 3px;color:var(--a)}#bars{height:60px;display:flex;gap:4px;align-items:center;background:linear-gradient(transparent 49%,#3b4056 49%,#3b4056 51%,transparent 51%);margin:9px 0}#bars i{flex:1;border-radius:3px}#list{margin:7px 0}#list button{display:flex;justify-content:space-between;width:100%;border:0;background:none;padding:6px 4px;gap:8px}#list button:hover{background:#25304a}#list span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#list strong{font:14px monospace;color:var(--p)}.panel{padding:16px 19px;border-top:1px solid var(--l);display:flex;align-items:center;gap:13px;flex-wrap:wrap}.timeline{flex:1;min-width:180px}input[type=range]{width:100%;margin:5px 0 0;padding:0;accent-color:var(--a)}#play{min-width:108px}footer{margin-top:16px}details{margin-top:13px}summary{cursor:pointer;color:var(--p)}details p{max-width:90ch;margin:9px 0}dialog{background:#161b2c;color:inherit;border:1px solid #46506b;padding:24px;width:min(560px,94vw);border-radius:18px}dialog::backdrop{background:#050612cc}textarea{height:32vh;resize:vertical;margin:12px 0}dialog select{width:100%;margin:10px 0}#error{color:#ffb4a1;margin:8px 0}#name{max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#guide{max-width:60ch}#results{max-height:160px;overflow:auto}#results button{width:100%;text-align:left;overflow-wrap:anywhere}#fit{color:var(--a)}[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--l)}.space{min-height:470px}.panel{padding:12px;gap:8px}.timeline{order:-1;flex-basis:100%}#meta{top:56px}.tabs{width:100%}.tabs button{flex:1;padding:8px 2px;font-size:13px}.tools{left:10px;right:auto}header svg{width:32px}#name{max-width:180px}main{padding:14px 10px}nav{margin-top:14px}.legend{gap:4px}#play{min-width:85px}.panel button,.panel select{padding:8px}#guide{margin:5px 0}}
+@media(max-width:1120px){#meta{top:57px}.tools button{padding:6px 8px}}@media(max-width:385px){.tools button{font-size:12px;padding:6px}} </style>
+<main><header><div class="flex"><svg width="46" height="46" viewBox="-25 -25 50 50" fill="none" stroke="#ab97ff"><circle r="16"/><ellipse rx="25" ry="8" transform="rotate(-36)" stroke="#87efdc"/><circle cx="0" cy="0" r="4" fill="#87efdc"/><circle cx="15" cy="-17" r="2" fill="white"/></svg><h1>The Latent Universe</h1></div><div class="flex"><small id="name"></small><button id="edit">Change text</button></div></header>
+<nav><div class="tabs"><button class="active">Word space</button><button>Context space</button><button>Network</button></div><p id="guide"></p></nav>
+<div class="shell"><div class="grid"><div class="space"><canvas id="sky" aria-label="Rotatable 3D model. Use the search field to select points."></canvas><div class="tag" id="meta"></div><div class="tools"><button id="posToggle" class="active" title="Toggle part-of-speech colors">POS</button><button id="spin">Orbit</button><button id="lock">Fix axes</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home">Reset view</button></div><div class="legend" id="key"></div></div>
+<aside><input type="search" id="find" placeholder="Find a word…" aria-label="Search points" autocomplete="off"><div id="results"></div><h2 id="title"></h2><p id="sub"></p><div id="bars"></div><div id="listTitle" class="tag"></div><div id="list"></div><p id="hint"></p></aside></div>
+<div class="panel"><button class="primary" id="play">▶ Train</button><button id="step">+1 pass</button><button id="back" title="Rewind to pass zero" aria-label="Rewind">↶</button><div class="timeline"><div class="row"><small id="pass"></small><small id="loss"></small></div><input type="range" id="time" min="0" max="60" value="0" aria-label="Training history"></div><select id="speed" aria-label="Training playback speed"><option value="1400">0.25×</option><option value="700">0.5×</option><option value="350" selected>1×</option><option value="88">4×</option></select></div></div>
+<p id="runtime" style="font-size:13px;color:#81e7c2;margin-top:5px"></p><footer><span id="counts"></span><span>Runs offline · by <a href="https://swetlanaai.com/">Swetlana AI</a></span></footer>
+<details><summary>How to read this universe</summary>
+<p>Drag to rotate, pinch or scroll to zoom, and select a dot to explore it. Press Train to update the model. The slider revisits completed passes. Try fixing the axes at pass 60 and rewinding to see earlier states through the same lens.</p>
+<p><b>Word space</b> shows the eight numbers the model learns for each token. <b>Context space</b> shows the 12 hidden activations for distinct adjacent pairs within a line. Above 12,000 pairs, the context map, pair search and neighbor list use 12,000 evenly spaced pairs in first-seen order. Training uses the entire corpus. Bar heights are relative to the largest absolute value in that vector. Neighbors are ranked by cosine similarity in the original dimensions. A high score means the vectors point in similar directions, which need not imply similar meanings.</p>
+<p><b>PCA</b> projects the vectors onto three principal axes. The percentage is the share of variation visible in that projection. By default the axes, center and scale are recalculated each pass, so rotation and apparent motion can come from the projection itself. Fix axes freezes all three for this view. Switching spaces resets the projection. Colors in the grammar sample are human annotations applied after training. Other texts show frequency.</p>
+<p><b>Network</b> shows a pair of inputs, 12 hidden units and up to six predictions. Line colors indicate signed contributions before the receiving activation or softmax. Thickness reflects magnitude, capped for readability. Biases are included in the calculation. Choose another pair with search or in Context space.</p>
+<p>The same feedforward model as Tiny Mind learns from scratch with seed 72. Each pass shuffles all next-token examples, including a line ending after each line. Loss is mean negative log probability over at most 512 evenly spaced examples. A lower loss can mean memorization. Each new text or reload starts a fresh session. Larger corpora can take several seconds per pass.</p></details>
+<dialog id="modal"><div class="row"><h2>Training text</h2><button id="close">Cancel</button></div><select id="preset" aria-label="Choose corpus"><option>Grammar garden</option><option>Moonlight</option><option>Daylight</option><option>Corporate surrealism</option><option>My own text</option></select><button id="open">Import .txt or .md</button><input type="file" id="file" hidden accept=".txt,.md,text/plain,text/markdown"><label for="capacity" style="display:block;margin-top:12px">Corpus capacity</label><select id="capacity" style="margin:5px 0;width:100%;font-size:13px"><option>Standard · 12k / 2.5k</option><option>Large · 50k / 5k</option><option>Experimental · 100k / 10k</option></select><p style="font-size:12px">Total tokens / distinct tokens. Try +1 pass first to measure speed.</p><textarea id="data" aria-label="Training corpus" spellcheck="false"></textarea><p>Applying a text resets the training history.</p><p id="error" role="status"></p><button class="primary" id="apply">Use this text</button></dialog></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),worlds=[
+'the moon dreams of water.\nthe sea dreams of stars.\nthe moon sings to the sea.\nthe sea sings to the moon.\nthe moon dreams of silence.\nthe night dreams of you.\nthe stars sing to the night.\nthe moon dreams of you.',
+'the moon orbits the earth.\nthe earth orbits the sun.\nthe moon reflects sunlight.\nthe moon orbits once a month.\nthe earth reflects sunlight.\nthe moon has craters.\nthe moon orbits our planet.\nthe sun lights the moon.',
+'the cat eats fish.\nthe dog eats meat.\nthe cat likes milk.\nthe dog likes bones.\nthe cat eats fish.\nthe dog eats meat.\nthe cat eats cake.','','the committee has decided to cancel gravity.\nthe committee has decided to promote the office cat.\nthe office cat has decided to work from home.\nour investors demand a better moon.\nour investors demand a full investigation.\nthe moon has decided to resign.\nwe need a better plan.\nwe need a full investigation into the office cat.\nplease send the committee a better moon.\nplease send the office cat to the moon.\nthe investigation has found no evidence of gravity.'];
+const tokens=s=>s.toLowerCase().match(/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}]+)*|[^\s]/gu)||[];
+let vocab,V,examples,W,seed,historyList,pass,playing,writing,added=[],topFive=[],hits=[],source,mode,ended=false;
+const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+const arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),zeros=n=>new Float64Array(n);
+function fresh(){
+ seed=72;let matrix=(n,s)=>Float64Array.from(arr(n,()=>s*(rand()*2-1)));
+ W=[matrix((V+2)*8,.35),matrix(192,.42),zeros(12),matrix(V*12,.35),zeros(V)]
+}
+function run(a,b,temp=1,target=-1,rate=0,skip=-1){
+ const [E,A,B,C,D]=W,h=zeros(12),left=zeros(24),p=D.slice();
+ for(let j=0;j<12;j++){
+ for(let k=0;k<8;k++){left[j]+=E[a*8+k]*A[j*16+k];left[j+12]+=E[b*8+k]*A[j*16+8+k]}
+ h[j]=Math.tanh(B[j]+left[j]+left[j+12])}
+ if(skip>=0)h[skip]=0;
+ for(let i=0;i<V;i++)for(let j=0;j<12;j++)p[i]+=C[i*12+j]*h[j];
+ let max=-Infinity,sum=0;for(let i=0;i<V;i++)if(p[i]>max)max=p[i];for(let i=0;i<V;i++)sum+=p[i]=Math.exp((p[i]-max)/temp);
+ for(let i=0;i<V;i++)p[i]/=sum;
+ if(rate){
+ let dh=zeros(12),de=zeros(16);
+ for(let i=0;i<V;i++){let g=rate*(p[i]-(i===target));D[i]-=g;
+ for(let j=0;j<12;j++){dh[j]+=C[i*12+j]*g;C[i*12+j]-=g*h[j]}}
+ for(let j=0;j<12;j++){let g=dh[j]*(1-h[j]*h[j]);B[j]-=g;
+ for(let k=0;k<16;k++){de[k]+=g*A[j*16+k];A[j*16+k]-=g*E[(k<8?a:b)*8+k%8]}}
+ for(let k=0;k<16;k++)E[(k<8?a:b)*8+k%8]-=de[k]
+ }
+ return {h,left,p}
+}
+
+function tooBig(n,u){let [a,b]=[[12000,2500],[50000,5000],[100000,10000]][$('capacity').selectedIndex];return n>a||u>b}
+function reason(n,u){return n>100000||u>10000?'Above maximum. Shorten text or reduce vocabulary.':'Choose a higher capacity or shorten text.'}
+function duration(ms){return ms<1000?Math.round(ms)+' ms':ms<60000?(ms/1000).toFixed(1)+' s':(ms/60000).toFixed(1)+' min'}
+let began;
+function report(i,n){let elapsed=performance.now()-began;$('runtime').textContent=i===n?'Last training pass · '+duration(elapsed):'Pass '+(pass+1)+' · '+Math.floor(100*i/n)+'% · about '+duration(elapsed*(n/i-1))+' left in this pass'}
+function record(){
+ let loss=0,n=Math.min(512,examples.length);for(let k=0;k<n;k++){let [a,b,t]=examples[Math.floor(k*examples.length/n)];loss-=Math.log(run(a,b).p[t])}
+ historyList.push({weights:W.map(x=>x.slice()),loss:loss/n})
+}
+const groups=['fox owl cat wolf bear mouse bird dog deer rabbit lion tiger whale otter horse raven','quiet wild small bright sleepy gentle restless lonely curious clever little hungry golden brave patient silent','runs waits dances sleeps wanders sings listens hides returns swims jumps dreams moves plays walks rests','slowly quietly softly gracefully patiently quickly happily boldly alone silently freely bravely eagerly calmly carefully gently'].map(s=>s.split(' ')),pos=new Map(),palette=['#7abaff','#cc9aff','#74efd0','#ffbd76','#d3d5ec'],labels=['Noun','Adjective','Verb','Adverb','Other'];
+groups.forEach((g,i)=>g.forEach(w=>pos.set(w,i)));
+let counter=913;
+function shuffleGroup(){let r=arr(16,i=>i);for(let i=15;i>0;i--){counter=(Math.imul(counter,1664525)+1013904223)>>>0;let j=Math.floor((counter/4294967296)*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+let g;
+const garden=arr(256,i=>{if(i%16===0)g=arr(3,shuffleGroup);return 'the '+groups[1][g[0][i%16]]+' '+groups[0][i%16]+' '+groups[2][g[1][i%16]]+' '+groups[3][g[2][i%16]]+'.'}).join('\n');
+const sets=[garden,worlds[0],worlds[1],worlds[4],''],buttons=[...document.querySelectorAll('.tabs button')];
+let showPOS=true,wordRows,pairs,modelName,view=0,wi=0,ci=0,rows,points=[],chosen,proj,fixed,active=false,ticket=0,timer,working=false,progress='',draftName,network,neighbors=[],axes,focusUnit=0;
+function loadText(str,name){
+ if(str.length>1200000){$('error').textContent='Shorten the text to 1.2 million characters or fewer.';return}let lines=str.split(/\n/).map(tokens).filter(x=>x.length),all=lines.flat(),words=[...new Set(all)];
+ if(!all.length||tooBig(all.length,words.length)){$('error').textContent=all.length+' tokens · '+words.length+' distinct. '+(all.length?reason(all.length,words.length):'Add some text.');return}
+ pause();$('runtime').textContent='';source=str;modelName=name;$('name').textContent=name;vocab=[...words,'〈end〉','〈start〉','〈?〉'];V=words.length+1;
+ let map=new Map(words.map((w,i)=>[w,i])),pairMap=new Map();examples=[];wordRows=words.map((name,i)=>({name,i,count:0,tag:pos.get(name)??4}));
+ for(let line of lines){let a=V,b=V;for(let t of [...line.map(w=>map.get(w)),V-1]){
+ examples.push([a,b,t]);if(t<V-1)wordRows[t].count++;
+ if(a!==V){let key=a*V+b;if(!pairMap.has(key))pairMap.set(key,{a,b,name:vocab[a]+' '+vocab[b],count:0});pairMap.get(key).count++}
+ a=b;b=t}}
+ pairs=[...pairMap.values()];let totalPairs=pairs.length;if(totalPairs>12000){let pool=pairs;pairs=arr(12000,i=>pool[Math.floor(i*totalPairs/12000)])}if(!pairs.length)pairs=[{a:V,b:0,name:'〈start〉 '+words[0],count:wordRows[0].count}];
+ wi=Math.max(0,words.indexOf(str===garden?'fox':'moon'));ci=0;fresh();historyList=[];record();pass=0;
+ $('counts').textContent=all.length.toLocaleString()+' tokens · '+words.length.toLocaleString()+' distinct · '+pairs.length.toLocaleString()+(totalPairs>12000?' sampled contexts of '+totalPairs.toLocaleString():' contexts');switchView(0);$('modal').close()
+}
+function ui(){
+ $('play').textContent=active||working?'Ⅱ Pause':pass===60?'▶ Replay':'▶ Train';$('step').disabled=working||pass===60;$('pass').textContent='Pass '+pass+' / 60 '+progress;$('time').max=Math.max(1,historyList.length-1);$('time').disabled=historyList.length===1;$('time').value=pass;$('loss').textContent='Loss '+historyList[pass].loss.toFixed(3)
+}
+function pause(){ticket++;if(working)$('runtime').textContent='Paused · incomplete pass discarded.';active=working=false;progress='';clearTimeout(timer);if(historyList)ui()}
+function seek(n){pass=n;W=historyList[n].weights;refresh();ui()}
+async function next(){
+ if(working||pass>=60)return;
+ let id=++ticket;
+ if(pass===historyList.length-1){
+ working=true;ui();let oldSeed=seed,order=examples.slice();for(let i=order.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ let future=seed;seed=oldSeed;let trainW=W.map(x=>x.slice()),last=performance.now(),index=0;began=last;
+ for(let [a,b,t] of order){let save=W;W=trainW;run(a,b,1,t,.105/(1+pass*.025));W=save;
+ if(++index%32===0&&performance.now()-last>22){report(index,order.length);progress=' · Next '+Math.floor(index/order.length*100)+'%';ui();await new Promise(r=>setTimeout(r,5));if(id!==ticket)return;last=performance.now()}}
+ seed=future;report(index,index);W=trainW;record();working=false;progress=''
+ }
+ seek(pass+1);if(pass===60)pause();else if(active)timer=setTimeout(next,+$('speed').value)
+}
+$('play').onclick=()=>{if(active||working)return pause();if(pass===60)seek(0);active=true;ui();next()};
+$('step').onclick=()=>{pause();next()};$('back').onclick=()=>{pause();seek(0)};$('time').oninput=e=>{let n=+e.target.value;pause();seek(n)};
+$('edit').onclick=()=>{pause();draftName=modelName;$('data').value=source;$('preset').selectedIndex=sets.includes(source)?sets.indexOf(source):4;$('error').textContent='';$('modal').showModal()};
+$('close').onclick=()=>$('modal').close();$('apply').onclick=()=>loadText($('data').value,draftName);
+$('preset').onchange=e=>{draftName=e.target.value;$('data').value=sets[e.target.selectedIndex];$('error').textContent=''};
+$('data').oninput=()=>{$('preset').selectedIndex=4;draftName='My own text';$('error').textContent=''};
+$('open').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';if(f.size>4800000){$('error').textContent='File too large. Import a shorter excerpt.';return}try{$('data').value=await f.text();$('preset').selectedIndex=4;draftName=f.name;tally()}catch{$('error').textContent='Unable to read file. Paste plain text instead.'}};
+function tally(){let text=$('data').value;if(text.length>1200000){$('error').textContent='Maximum 1.2 million characters.';return}let words=tokens(text),u=new Set(words).size;$('error').textContent=words.length.toLocaleString()+' tokens · '+u.toLocaleString()+' distinct. '+(tooBig(words.length,u)?reason(words.length,u):'')}
+$('capacity').onchange=tally;$('data').addEventListener('input',tally);$('preset').addEventListener('change',tally);
+function dot(a,b){let v=0;for(let i=0;i<a.length;i++)v+=a[i]*b[i];return v}
+function coords(v,basis){return basis.axes.map(axis=>dot(axis,v)-dot(axis,basis.mean))}
+function pca(data){
+ let d=data[0].length,n=data.length,mean=zeros(d),m=arr(d,()=>zeros(d)),u=arr(d,i=>arr(d,j=>+(i===j)));
+ for(let v of data)for(let k=0;k<d;k++)mean[k]+=v[k]/n;
+ for(let v of data)for(let i=0;i<d;i++)for(let j=i;j<d;j++)m[i][j]+=(v[i]-mean[i])*(v[j]-mean[j]);
+ for(let i=0;i<d;i++)for(let j=0;j<i;j++)m[i][j]=m[j][i];
+ for(let sweep=0;sweep<25;sweep++){
+ let done=true;
+ for(let p=0;p<d;p++)for(let q=p+1;q<d;q++){
+ if(Math.abs(m[p][q])<1e-10)continue;done=false;
+ let angle=.5*Math.atan2(2*m[p][q],m[q][q]-m[p][p]),c=Math.cos(angle),s=Math.sin(angle);
+ function rotate(a,b,k){let x=a[k],y=b[k];a[k]=c*x-s*y;b[k]=s*x+c*y}
+ for(let k=0;k<d;k++){rotate(m[p],m[q],k);rotate(u[p],u[q],k)}
+ for(let r of m){let x=r[p],y=r[q];r[p]=c*x-s*y;r[q]=s*x+c*y}
+ }if(done)break
+ }
+ let axes=arr(d,i=>i).sort((a,b)=>m[b][b]-m[a][a]).slice(0,3).map(i=>u[i]);
+ for(let ax of axes){let k=ax.map(Math.abs).indexOf(Math.max(...ax.map(Math.abs)));if(ax[k]<0)for(let i=0;i<d;i++)ax[i]*=-1}
+ let res={axes,mean};res.radius=Math.max(.001,...data.map(v=>Math.hypot(...coords(v,res))));return res
+}
+function refresh(){
+ rows=view?pairs:wordRows;chosen=view?ci:wi;
+ if(view===2){network=run(pairs[ci].a,pairs[ci].b);network.top=arr(V,i=>i).sort((a,b)=>network.p[b]-network.p[a]).slice(0,6);$('meta').textContent='2 inputs · 12 units · '+network.top.length+' predictions';points=[]}
+ else{
+ let [E,A,B]=W;
+ for(let r of rows){
+ if(!view)r.v=E.slice(8*r.i,8*r.i+8);
+ else r.v=arr(12,j=>{let l=0,h=0;for(let k=0;k<8;k++){l+=E[r.a*8+k]*A[j*16+k];h+=E[r.b*8+k]*A[j*16+k+8]}return Math.tanh(B[j]+l+h)})
+ }
+ let data=rows.map(r=>r.v);proj=fixed||pca(data);
+ let full=0,part=0,center=zeros(data[0].length);for(let v of data)for(let k=0;k<v.length;k++)center[k]+=v[k]/data.length;
+ points=rows.map((r,i)=>{let vec=r.v.map((x,k)=>x-center[k]);full+=dot(vec,vec);for(let ax of proj.axes)part+=dot(vec,ax)**2;
+ return {i,pos:coords(r.v,proj).map(x=>x/proj.radius),color:source===garden&&!view?(showPOS?palette[r.tag]:'#acbaff'):r.count>5?palette[2]:r.count>1?palette[0]:palette[1]}});
+ $('meta').textContent=(fixed?'Fixed':'PCA')+' · '+data[0].length+'D → 3D · '+(full>1e-14?(100*part/full).toFixed(1)+'% variance':'one location')
+ }
+ side();paint()
+}
+function choose(i){if(view)ci=i;else wi=i;$('find').value='';$('results').replaceChildren();refresh()}
+function side(){
+ let item=rows[chosen],v=view===2?network.h:item.v;
+ $('title').textContent=item.name;$('sub').textContent=view===2?'Unit '+(focusUnit+1)+' · activation '+network.h[focusUnit].toFixed(3):item.count+' occurrence'+(item.count===1?'':'s')+' · '+v.length+' dimensions';
+ let max=Math.max(.00001,...v.map(Math.abs));$('bars').replaceChildren(...Array.from(v,(x,k)=>{let e=document.createElement('i');e.title=(k+1)+' · '+x.toFixed(5);e.style.cssText='background:'+(x<0?'#ff957f':'#72ead2')+';height:'+Math.abs(x/max*30)+'px;transform:translateY('+(-15*x/max)+'px)';return e}));
+ $('listTitle').textContent=view===2?'Next token · probability':'Nearest · cosine similarity';
+ neighbors=view===2?network.top.map(i=>({i,name:vocab[i],score:network.p[i]})):rows.map((r,i)=>({i,name:r.name,score:dot(v,r.v)/Math.max(1e-14,Math.hypot(...v)*Math.hypot(...r.v))})).filter(x=>x.i!==chosen).sort((a,b)=>b.score-a.score).slice(0,6);
+ $('list').replaceChildren(...neighbors.map(x=>{let el=document.createElement('button'),name=document.createElement('span'),score=document.createElement('strong');name.textContent=x.name;score.textContent=view===2?(100*x.score).toFixed(2)+'%':x.score.toFixed(3);el.append(name,score);el.title=x.name;if(view!==2)el.onclick=()=>choose(x.i);else if(x.i<V-1){el.title='See in word space';el.onclick=()=>{wi=x.i;switchView(0)}}else el.disabled=true;return el}));
+ $('hint').textContent=view===2?'Select a unit to trace its connections. Select a predicted word to see its embedding.':pass===0?'These positions start at random. Train, then compare the neighbors.':'Lines connect the closest vectors in '+v.length+'D. The 3D projection can hide differences.'
+}
+function switchView(n){
+ view=n;fixed=null;$('lock').hidden=n===2;$('lock').classList.remove('active');$('lock').textContent='Fix axes';
+ buttons.forEach((b,i)=>b.classList.toggle('active',i===n));$('find').value='';$('find').placeholder=n?'Find a pair…':'Find a word…';$('results').replaceChildren();
+ $('guide').textContent=n===2?'Drag to rotate · Select a unit to trace it':'Drag to rotate · Scroll to zoom · Select a point';
+ $('posToggle').hidden=n!==0||source!==garden;legendFor(n);reset();refresh();ui()
+}
+$('posToggle').onclick=()=>{showPOS=!showPOS;$('posToggle').classList.toggle('active',showPOS);legendFor(view);refresh()};
+function legendFor(n){
+ let legend=n===2?[['#83edd1','Positive'],['#ff9585','Negative']]:!n&&source===garden?(showPOS?labels.map((l,i)=>[palette[i],l]):[['#acbaff','Word · POS hidden']]):[[palette[1],'Once'],[palette[0],'2–5 times'],[palette[2],'6+ times']];
+ $('key').replaceChildren(...legend.map(([color,name])=>{let e=document.createElement('span');e.style.color=color;e.textContent='● '+name;return e}));
+}
+buttons.forEach((b,i)=>b.onclick=()=>switchView(i));
+$('lock').onclick=()=>{fixed=fixed?null:proj;$('lock').classList.toggle('active',!!fixed);$('lock').textContent=fixed?'Free axes':'Fix axes';refresh()};
+$('find').oninput=e=>{let s=e.target.value.toLowerCase().trim(),box=$('results');box.replaceChildren();if(!s)return;
+ let choices=rows.map((r,i)=>({i,name:r.name})).filter(r=>r.name.includes(s)).sort((a,b)=>a.name.length-b.name.length).slice(0,10);
+ for(let r of choices){let b=document.createElement('button');b.textContent=r.name;b.onclick=()=>choose(r.i);box.append(b)}if(!choices.length)box.textContent='No match in this text.'};
+$('find').onkeydown=e=>{if(e.key==='Enter')$('results').querySelector('button')?.click();if(e.key==='Escape')$('results').replaceChildren()};
+const sky=$('sky'),c=sky.getContext('2d');let w,h,yaw,pitch,zoom,orbit=false,targets=[],hover=-1,drag=false,frame=0;
+function reset(){yaw=view===2?-.23:.4;pitch=view===2?.1:-.19;zoom=1;hover=-1}
+function paint(){if(!frame)frame=requestAnimationFrame(draw)}
+function draw(){
+ frame=0;targets=[];let d=Math.min(devicePixelRatio,2);w=sky.clientWidth;h=sky.clientHeight;
+ if(sky.width!==Math.round(w*d)||sky.height!==Math.round(h*d)){sky.width=Math.round(w*d);sky.height=Math.round(h*d)}
+ c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+ for(let i=1;i<=360;i++){c.fillStyle='rgba(185,210,255,'+(.10+i%6*.047)+')';c.fillRect((i*i*31.1)%w,(i*137.55)%h,i%9?1:1.6,1)}
+ let R=Math.min(w*.415,h*.395)*zoom,CX=w/2,CY=h/2+(w<500?15:0),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ function project([x,y,z]){let X=x*cy+z*sy,Z=z*cy-x*sy;return {x:CX+X*R,y:CY-(y*cp-Z*sp)*R,z:y*sp+Z*cp}}
+ function line(a,b,color,alpha,size=1){c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.strokeStyle=color;c.globalAlpha=alpha;c.lineWidth=size;c.stroke();c.globalAlpha=1}
+ function orb(p,r,color,selected=false){c.beginPath();c.arc(p.x,p.y,r,0,7);c.fillStyle=color;c.fill();if(selected){c.beginPath();c.arc(p.x,p.y,r+5,0,7);c.strokeStyle='#ffffff';c.lineWidth=1.5;c.stroke()}}
+ let used=[];
+ function label(p,name,color,mandatory=false,offset=10){
+ c.font=(mandatory?'600 ':'')+(w<500?11:13)+'px system-ui';if(name.length>25)name=name.slice(0,23)+'…';
+ let width=c.measureText(name).width+10,x=p.x+offset,y=p.y-10;if(x+width>w)x=p.x-width-offset;
+ if(!mandatory&&(x<0||y<40||y>h-48||used.some(a=>x<a.x+a.width+3&&x+width>a.x-3&&Math.abs(y-a.y)<22)))return;
+ used.push({x,y,width});c.fillStyle=mandatory?'#232842ee':'#0d1122aa';c.beginPath();c.roundRect(x,y,width,20,5);c.fill();c.fillStyle=color;c.textAlign='left';c.textBaseline='middle';c.fillText(name,x+5,y+10)
+ }
+ if(view!==2){
+ for(let j=0;j<3;j++){let last;for(let i=0;i<=96;i++){let a=i*Math.PI/48,v=[Math.cos(a),Math.sin(a)];v.splice(j,0,0);let p=project(v);if(last)line(last,p,'#929fd5',.16);last=p}}
+ let loc=points.map(pt=>({...pt,...project(pt.pos)})),sel=loc[chosen];
+ for(let n of neighbors)line(sel,loc[n.i],'#a4eddc',.48,1);
+ let order=loc.slice().sort((a,b)=>a.z-b.z);
+ for(let p of order){let r=(loc.length>400?2.3:4.7)*Math.max(.5,Math.min(1.5,1+p.z*.42));c.globalAlpha=Math.min(1,Math.max(.37,.75+p.z*.33));if(loc.length<300){c.shadowColor=p.color;c.shadowBlur=8}orb(p,r,p.color);c.shadowBlur=0;c.globalAlpha=1;targets.push(p)}
+ orb(sel,6,sel.color,true);
+ let priority=new Set([hover,chosen,...neighbors.map(x=>x.i),...order.reverse().slice(0,130).map(p=>p.i)]);
+ for(let i of priority){let p=loc[i];if(!p)continue;let active=i===hover||i===chosen;if(i===hover)orb(p,5,p.color,true);label(p,rows[i].name,active?'white':p.color,active,active?13:8)}
+ }else{
+ let pair=pairs[ci],X=w<550?.74:Math.min(1.5,w*.33/R*zoom),input=[0,1].map(i=>project([-X,.34-i*.68,0])),mid=arr(12,i=>project([0,.89-i*.162,.24*Math.sin(i*1.6)])),out=network.top.map((_,i)=>project([X,.78-1.56*i/Math.max(1,network.top.length-1),0]));
+ function link(a,b,t,j){if(t)line(a,b,t>0?'#81e7c2':'#ff9286',j===focusUnit?.98:.19,.6+Math.min(1,Math.abs(t))*2.3)}
+ mid.forEach((p,j)=>{input.forEach((a,k)=>link(a,p,network.left[j+12*k],j));out.forEach((b,k)=>link(p,b,network.h[j]*W[3][network.top[k]*12+j],j))});
+ input.forEach((p,i)=>{orb(p,6,'#c7abff');label(p,vocab[i?pair.b:pair.a],'white',true)});
+ out.forEach((p,i)=>{orb(p,5+network.p[network.top[i]]*6,'#81eed4');label(p,vocab[network.top[i]],'#81eed4',true,13)});
+ mid.forEach((p,i)=>{targets.push({...p,i});orb(p,10,network.h[i]>0?'#74e3cb':'#ff9b88',i===focusUnit);c.fillStyle='#161927';c.font='bold 11px monospace';c.textAlign='center';c.textBaseline='middle';c.fillText(i+1,p.x,p.y)})
+ }
+ if(orbit&&!pointers.size){yaw+=.0025;paint()}
+}
+const pointers=new Map();
+function hit(e){let dist=16,index=-1;for(let p of targets){let a=Math.hypot(p.x-e.offsetX,p.y-e.offsetY);if(a<dist){dist=a;index=p.i}}return index}
+function magnify(f){zoom=Math.max(.08,Math.min(9,zoom*f));paint()}
+function span(){let [a,b]=pointers.values();return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+sky.onpointerdown=e=>{sky.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});drag=pointers.size>1};
+sky.onpointermove=e=>{let old=pointers.get(e.pointerId);if(!old){let n=hit(e);if(n!==hover){hover=n;sky.style.cursor=n<0?'grab':'pointer';paint()}return}
+ let before=pointers.size>1?span():0,dx=e.clientX-old.x,dy=e.clientY-old.y;if(!drag&&Math.hypot(dx,dy)<4)return;
+ drag=true;hover=-1;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(before)magnify(span()/before);else{yaw+=dx*.009;pitch=Math.max(-1.56,Math.min(1.56,pitch+dy*.009));paint()}};
+sky.onpointerup=e=>{pointers.delete(e.pointerId);let n=hit(e);if(!drag&&n>=0){if(view===2){focusUnit=n;side()}else choose(n)}paint()};
+sky.onpointercancel=e=>{pointers.delete(e.pointerId);paint()};sky.onpointerleave=()=>{hover=-1;paint()};
+sky.onwheel=e=>{e.preventDefault();magnify(Math.exp(-.0015*e.deltaY))};
+$('plus').onclick=()=>magnify(1.25);$('minus').onclick=()=>magnify(.8);$('home').onclick=()=>{reset();paint()};$('spin').onclick=()=>{orbit=!orbit;$('spin').classList.toggle('active',orbit);paint()};
+new ResizeObserver(paint).observe(sky);loadText(garden,'Grammar garden');
+</script></html>
